@@ -1,12 +1,13 @@
-// Main application entry point
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-        document.getElementById('loading').classList.add('hidden');
-        setTimeout(() => document.getElementById('loading').remove(), 600);
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(() => {
+    const loading = document.getElementById("loading");
+    loading.classList.add("hidden");
+    setTimeout(() => loading.remove(), 500);
 
-        initThree();
-        renderSteps();
-        renderInfoPanel();
-        showToast('Welcome to FabLearn XR — Click a process step or action to begin!', 'info', 4000);
-    }, 2000);
+    initThree();
+    renderSteps();
+    renderInfoPanel();
+
+    showToast("Virtual lab ready. Inspect the labels in the scene and complete the current mission tasks.", "info", 4200);
+  }, 1400);
 });

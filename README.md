@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+
 # FabLearn XR — Semiconductor Learning Prototype
 
 ## Project structure
@@ -39,6 +40,3 @@ If you have Node.js installed, you can also use any static server such as `live-
 - The project uses Three.js from a CDN.
 - The page should load a 3D demo and allow interaction with steps, actions, and quiz content.
 =======
-# SEMICONDUCTOR
-Semiconductor XR Mini Hackathon
->>>>>>> c11161119e6162233699c1fba9b99275f89049f7
