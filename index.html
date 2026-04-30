@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FabLearn XR - Semiconductor Virtual Lab</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <div id="loading">
+        <div class="loading-logo">FabLearn XR</div>
+        <div class="loading-bar-outer">
+            <div class="loading-bar-inner"></div>
+        </div>
+        <div class="loading-text">Initializing semiconductor virtual lab...</div>
+    </div>
+
+    <div class="feedback-toast" id="toast"></div>
+
+    <div id="app">
+        <header>
+            <div class="logo">FabLearn XR | Semiconductor Virtual Lab</div>
+            <div class="hud-pills">
+                <div class="hud-pill active" id="mode-pill">VIRTUAL LAB</div>
+                <div class="hud-pill" id="step-pill">STEP 1/7</div>
+                <div class="hud-pill" id="score-pill">SCORE 0</div>
+                <div class="hud-pill" id="rank-pill">RANK TRAINEE</div>
+            </div>
+        </header>
+
+        <main>
+            <aside class="steps-panel">
+                <div class="panel-intro">
+                    <div class="eyebrow">Live Lab Brief</div>
+                    <h2 id="brief-step-name">Wafer Qualification Bay</h2>
+                    <p id="brief-summary">Move through the fab flow, inspect labeled equipment, and clear each mission task.</p>
+                </div>
+
+                <div class="status-card">
+                    <div class="status-grid">
+                        <div class="status-block">
+                            <span>Progress</span>
+                            <strong id="status-progress">0%</strong>
+                        </div>
+                        <div class="status-block">
+                            <span>Streak</span>
+                            <strong id="status-streak">0</strong>
+                        </div>
+                        <div class="status-block">
+                            <span>Rank</span>
+                            <strong id="status-rank">Trainee</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="steps-header">
+                    <h3>Process Flow</h3>
+                    <span id="step-completion-copy">0 of 7 steps cleared</span>
+                </div>
+                <div id="steps-list"></div>
+
+                <div class="badge-card">
+                    <div class="badge-card-header">
+                        <h3>Badges</h3>
+                        <span id="badge-count">0 unlocked</span>
+                    </div>
+                    <div class="badge-strip" id="badge-strip"></div>
+                </div>
+            </aside>
+
+            <section class="viewport">
+                <canvas id="three-canvas"></canvas>
+                <div class="viewport-labels" id="viewport-labels"></div>
+
+                <div class="viewport-hud" id="vp-hud">SYSTEM READY</div>
+                <div class="xr-badge">INTERACTIVE SIMULATION</div>
+                <div class="scan-line" id="scan-line"></div>
+                <div class="viewport-help">Click labeled parts in the scene to inspect them.</div>
+
+                <div class="viewport-title">
+                    <div class="viewport-meta">
+                        <span id="vp-phase">MISSION TASKS 0/3</span>
+                        <span id="vp-products">PHONE SOC | EV MCU | IMAGE SENSOR</span>
+                    </div>
+                    <h1 id="vp-step-name">Welcome to the Fab</h1>
+                    <p id="vp-step-desc">Load the first module to begin the virtual lab run.</p>
+                </div>
+            </section>
+
+            <aside class="info-panel">
+                <div class="info-tabs">
+                    <button class="info-tab active" data-tab="learn" onclick="switchTab('learn')">Learn</button>
+                    <button class="info-tab" data-tab="data" onclick="switchTab('data')">Data</button>
+                    <button class="info-tab" data-tab="quiz" onclick="switchTab('quiz')">Quiz</button>
+                </div>
+
+                <div class="progress-bar-outer">
+                    <div class="progress-bar-inner" id="main-progress" style="width:14%"></div>
+                </div>
+
+                <div class="info-content">
+                    <div class="info-section active" id="tab-learn">
+                        <div class="concept-card">
+                            <h4>Learning Goal</h4>
+                            <p id="learn-goal">Understand the complete semiconductor manufacturing flow from raw wafer to shipped device.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Lab Scenario</h4>
+                            <p id="learn-scenario">Follow the step mission and inspect labeled hardware in the viewport for context.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Process Concept</h4>
+                            <p id="learn-concept">Select a process step to begin learning.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Key Physics</h4>
+                            <p id="learn-physics">Each step in semiconductor manufacturing relies on precise materials control and nanometer-scale accuracy.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Simulation Focus</h4>
+                            <p id="focus-title">Click a labeled part in the simulation.</p>
+                            <p id="focus-body">The viewport will explain what the selected tool, material, or measurement does in the actual fab.</p>
+                            <p id="focus-why" class="focus-why">Use the labels to connect the visual model to the process step.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Products Built With This Step</h4>
+                            <div class="tag-list" id="product-tags"></div>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Operator Note</h4>
+                            <p id="learn-operator-note">Each module includes a practical fab example so the process connects to real products.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-section" id="tab-data">
+                        <div class="concept-card">
+                            <h4>Process Parameters</h4>
+                            <div id="data-metrics"></div>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Quality Checks</h4>
+                            <div class="checklist" id="quality-checks"></div>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Mission Log</h4>
+                            <div class="mission-log" id="mission-log"></div>
+                        </div>
+                    </div>
+
+                    <div class="info-section" id="tab-quiz">
+                        <div class="concept-card">
+                            <h4>Knowledge Check</h4>
+                            <p id="quiz-question">Complete the current mission tasks to unlock the question for this module.</p>
+                        </div>
+                        <div class="quiz-status" id="quiz-status">Quiz locked until the current module tasks are complete.</div>
+                        <div class="quiz-feedback" id="quiz-feedback">Correct answers build streak and increase your lab rank.</div>
+                        <div id="quiz-options"></div>
+                        <div class="score-track" id="score-pips"></div>
+                    </div>
+                </div>
+
+                <div class="interaction-zone">
+                    <div class="action-title">Current Mission</div>
+                    <p class="action-context" id="action-context">Complete the actions below to advance the current process module.</p>
+                    <div class="mini-progress">
+                        <div class="mini-progress-copy" id="action-progress-label">0 of 3 tasks complete</div>
+                        <div class="mini-progress-bar">
+                            <div class="mini-progress-fill" id="action-progress-fill" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="action-buttons" id="action-buttons"></div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/scenes.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
